@@ -28,6 +28,12 @@ aus dem Ordner `config/` müssen also aktuell sein.
 Das Skript kopiert die Presets nach `user/default` und in jeden angemeldeten
 Benutzerordner (unter Linux auch Flatpak). Außerdem trägt es das 3D-Bettmodell ein.
 
+**Linux mit deutscher Systemsprache:** Bambu Studio schreibt dort manche Zahlen mit Komma in den
+G-Code (Prime Tower: `G1 Y271.047 F5400,000000`), Klipper bricht dann mit „Unable to parse move“ ab.
+Das Skript stellt beim Flatpak das Zahlenformat deshalb auf `LC_NUMERIC=C` (die Oberfläche bleibt
+deutsch). Von Hand: `flatpak override --user --env=LC_NUMERIC=C com.bambulab.BambuStudio`, bei einer
+nativen Installation Bambu Studio mit `LC_NUMERIC=C bambu-studio` starten. Danach neu slicen.
+
 **Manuell:** In Bambu Studio *Datei → Importieren → Konfigurationen
 importieren…* öffnen und alle `.json`-Dateien aus `machine`, `process` und `filament`
 auswählen. Alternativ kopierst du die Dateien direkt in die passenden Ordner:
@@ -85,6 +91,10 @@ third-party vendor has to be enabled.
 
 - **Automatic:** close Bambu Studio, then double-click `install/install-slicer-profiles-windows.cmd`
   (Windows) or run `./install/install-slicer-profiles.sh bambu` (macOS/Linux).
+- **Linux with a decimal-comma locale (e.g. German):** Bambu Studio writes some numbers with a comma
+  (prime tower: `G1 Y271.047 F5400,000000`) and Klipper stops with "Unable to parse move". The script
+  sets `LC_NUMERIC=C` for the Flatpak. Manually: `flatpak override --user --env=LC_NUMERIC=C
+  com.bambulab.BambuStudio`, or start a native install with `LC_NUMERIC=C bambu-studio`. Then re-slice.
 - **Manual:** *File → Import → Import Configs…* and select all `.json` files from
   `machine`, `process` and `filament`.
 - **Mainsail inside Bambu Studio:** the presets are already connected (host type OctoPrint, which

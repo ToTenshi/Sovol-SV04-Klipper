@@ -85,6 +85,23 @@ install_bambu() {
         INSTALLED=$((INSTALLED + 1))
     done
     [ $found = 1 ] || say "Bambu Studio: not found (start it once, then run again)"
+    [ $found = 1 ] && [ "$OS" = Linux ] && bambu_fix_locale
+}
+
+# Bambu Studio on Linux formats some numbers (wipe tower feed rate) with the system's
+# decimal separator, e.g. "G1 Y271.047 F5400,000000" on a German system. Klipper then
+# stops the print with "Unable to parse move". A C number format avoids that; the
+# user interface keeps its language.
+bambu_fix_locale() {
+    case "$(printf '%.1f' 1 2>/dev/null)" in *,*) ;; *) return ;; esac
+    if command -v flatpak >/dev/null 2>&1 && flatpak info com.bambulab.BambuStudio >/dev/null 2>&1; then
+        flatpak override --user --env=LC_NUMERIC=C com.bambulab.BambuStudio
+        say "Bambu Studio (Flatpak): number format set to LC_NUMERIC=C (decimal point in G-code)"
+    else
+        warn "Your system uses a decimal comma. Start Bambu Studio with LC_NUMERIC=C" \
+             "(e.g. 'LC_NUMERIC=C bambu-studio'), otherwise prints with a prime tower stop" \
+             "with \"Unable to parse move\"."
+    fi
 }
 
 # -------------------------------------------------------------------- Cura --

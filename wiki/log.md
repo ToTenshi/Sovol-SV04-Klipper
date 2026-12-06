@@ -2,6 +2,7 @@
 
 Newest entries first. One line per change: date – what – affected pages.
 
+- 2026-12-06 – Real test: print stopped with "Unable to parse move 'G1  Y271.047   F5400,000000'" (Bambu Studio 2.7 Flatpak, German locale, prime tower). Linux slicer installer sets LC_NUMERIC=C – slicers
 - 2026-12-06 – Real test: Z_TILT_ADJUST aborted "Probed points range is increasing" (range 0.0375/0.030/0.031/0.035 against retry_tolerance 0.02, BLTouch scatter up to 0.05). retry_tolerance → 0.05 – leveling
 - 2026-12-06 – `sv04-bambu-calibration` merged into main and deleted; clone command without `-b`, switch hint for old clones in the READMEs – open-points
 - 2026-12-06 – Firmware rebuilt for mainline Klipper v0.14.0-1-g7558e8c2f: `firmware.bin` (STM32), `firmware_GD32.bin` (Disable SWD at startup), `build-firmware.sh`; old fork firmware kept as `firmware_display_fork.bin` – repo-structure, sources

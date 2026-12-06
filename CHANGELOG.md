@@ -101,6 +101,9 @@ newest version first.
 - The Cura guide now uses the user folder (survives Cura updates).
 
 ### Fixed
+- Prints with a prime tower from Bambu Studio on Linux with a German locale stopped with "Unable to
+  parse move 'G1 … F5400,000000'" (decimal comma). The Linux slicer installer sets `LC_NUMERIC=C` for
+  the Bambu Studio Flatpak, or prints a hint for native installs.
 - `Z_TILT_ADJUST` aborted with "Retries aborting: Probed points range is increasing": `retry_tolerance`
   0.02 was below the BLTouch scatter, so the range hovered around 0.03 mm until noise made it grow once.
   Now 0.05.

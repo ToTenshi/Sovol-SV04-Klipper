@@ -21,6 +21,10 @@
   ([source](sources/2026-11-26_bambu-mainsail.md)). Installers replace `sv04.local` with `--host`.
 - `travel_short_distance_acceleration` (Bambu default 250) slows short travel moves. This is intentional, left unchanged.
 - Bed model: the installer adds `bed_custom_model` (absolute path) only to 300 mm presets.
+- **Locale bug (Linux):** Bambu Studio 2.7 writes wipe tower values with the system decimal separator
+  (`G1  Y271.047   F5400,000000`, also `; LAYER_HEIGHT: 0,200000`) → Klipper "Unable to parse move".
+  Only prints with a prime tower are affected. The Linux installer sets `LC_NUMERIC=C` for the Flatpak
+  (`flatpak override --user --env=…`) when `printf '%.1f' 1` yields a comma; native installs get a hint.
 
 ## PrusaSlicer
 
