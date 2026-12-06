@@ -20,7 +20,12 @@ Every print: `START_PRINT` = G28 → Z_TILT_ADJUST → **G28 Z** → adaptive `B
 
 - `points` are **nozzle** coordinates (50/150.5 and 280/150.5 → probe at Y 175.5).
 - `z_positions` 10,150 / 290,150 are estimates of the lead screw positions. Wrong values only cost
-  retries (`retries: 10`, `retry_tolerance: 0.02`).
+  retries (`retries: 10`, `retry_tolerance: 0.05`).
+- `retry_tolerance` must stay above the probe scatter. With `0.02` a real printer aborted with
+  "Retries aborting: Probed points range is increasing": the range only moved between 0.030 and 0.0375
+  (noise floor, two BLTouch samples at the same point were up to 0.05 apart), and Klipper aborts as soon
+  as the range grows once. Swapped Z steppers (wrong STM32/GD32 block) look different: the range grows
+  quickly, by tenths of a millimetre. The bed mesh compensates the remaining 0.05 mm.
 - After `Z_TILT_ADJUST`, Z must be homed again, because the reference point moves (START_PRINT, PREHEAT and
   Z_TILT_HOME do that).
 

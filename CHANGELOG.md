@@ -101,6 +101,9 @@ newest version first.
 - The Cura guide now uses the user folder (survives Cura updates).
 
 ### Fixed
+- `Z_TILT_ADJUST` aborted with "Retries aborting: Probed points range is increasing": `retry_tolerance`
+  0.02 was below the BLTouch scatter, so the range hovered around 0.03 mm until noise made it grow once.
+  Now 0.05.
 - **Z offset lost after `sv04-pi-setup.sh --update`:** `merge_printer_cfg.py` took the template with an
   active `z_offset: 0`. Klipper **ignores** SAVE_CONFIG values that are also active above the block
   (`configfile.py` `_strip_duplicates`), so the calibrated 1.307 became 0. The merge now comments these
