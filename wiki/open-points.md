@@ -7,7 +7,6 @@
 | How did the fork get onto the test Pi? | Unclear (old image or an earlier `display` run). Clarify with the user |
 | `sv04-pi-setup.sh` on a real MainsailOS | Tested in a mock environment; the real Kconfig run (`olddefconfig`) is only verified by the script itself |
 | Fork (January 2024) on a brand-new MainsailOS | Python compatibility unchecked |
-| Clone URL in the READMEs | Points to `ToTenshi/Sovol-SV04-Klipper` branch `sv04-bambu-calibration`. Adjust after merging into main/upstream |
 | Input shaper preset | Estimated (no SV04 measurements found). Real measurements welcome as `sources/` |
 | Macro simulator | Z offset part is in the repo (`tools/simulate_z_offset.py`), IDEX/shaper scenarios not yet |
 | Mainsail *Reset* while T1 is active | Also deletes the T1 share (see offsets) |

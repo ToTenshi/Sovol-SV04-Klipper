@@ -126,7 +126,7 @@ Verbindet den Drucker per USB mit dem Pi und schaltet ihn ein. Dann meldet euch
 [per SSH](#benutzung-von-ssh) an und führt aus:
 
 ```sh
-git clone -b sv04-bambu-calibration https://github.com/ToTenshi/Sovol-SV04-Klipper.git ~/Sovol-SV04-Klipper
+git clone https://github.com/ToTenshi/Sovol-SV04-Klipper.git ~/Sovol-SV04-Klipper
 ~/Sovol-SV04-Klipper/install/sv04-pi-setup.sh
 ```
 
@@ -254,6 +254,9 @@ Danach ladet ihr die `KlipperScreen.conf` aus dem Config-Ordner hoch.
 git -C ~/Sovol-SV04-Klipper pull
 ~/Sovol-SV04-Klipper/install/sv04-pi-setup.sh --update
 ```
+
+Habt ihr vom früheren Branch `sv04-bambu-calibration` installiert, wechselt vor dem `pull` einmal
+auf `main`: `git -C ~/Sovol-SV04-Klipper fetch origin && git -C ~/Sovol-SV04-Klipper switch main`.
 
 `--update` erneuert die Makro-Dateien. Passt die Firmware auf dem Drucker nicht zum Klipper auf dem
 Pi (Klipper warnt dann mit „MCU 'mcu' has deprecated code … Recompiling and flashing is recommended“),

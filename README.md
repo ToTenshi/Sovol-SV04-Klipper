@@ -120,7 +120,7 @@ The image often ships an older Klipper, and the firmware must be built from the 
 Connect the printer to the Pi via USB and switch it on. Then connect [via SSH](#using-ssh) and run:
 
 ```sh
-git clone -b sv04-bambu-calibration https://github.com/ToTenshi/Sovol-SV04-Klipper.git ~/Sovol-SV04-Klipper
+git clone https://github.com/ToTenshi/Sovol-SV04-Klipper.git ~/Sovol-SV04-Klipper
 ~/Sovol-SV04-Klipper/install/sv04-pi-setup.sh
 ```
 
@@ -246,6 +246,9 @@ Then upload `KlipperScreen.conf` from the config folder.
 git -C ~/Sovol-SV04-Klipper pull
 ~/Sovol-SV04-Klipper/install/sv04-pi-setup.sh --update
 ```
+
+If you installed from the former `sv04-bambu-calibration` branch, switch to `main` once before
+pulling: `git -C ~/Sovol-SV04-Klipper fetch origin && git -C ~/Sovol-SV04-Klipper switch main`.
 
 `--update` refreshes the macro files. If the firmware on the printer doesn't match Klipper on the Pi
 (Klipper then warns "MCU 'mcu' has deprecated code … Recompiling and flashing is recommended"), it
