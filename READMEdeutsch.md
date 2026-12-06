@@ -190,6 +190,11 @@ Per SSH: `cd ~/klipper && make menuconfig` und diese Werte wählen:
 Diese Werte gelten auch für die GD32-Version. Speichert mit `Q` → `Y`, dann
 `make clean && make && cp out/klipper.bin ~/printer_data/config/firmware.bin`.
 
+Ohne den Pi könnt ihr sie auch auf einem Linux-PC bauen (mit Podman, Docker oder der ARM-Toolchain):
+`"Firmware bin/build-firmware.sh" -p pi@<hostname>` liest die Klipper-Version vom Pi und baut
+`firmware.bin` (STM32) und `firmware_GD32.bin` (GD32). Fertige Dateien für Klipper
+v0.14.0-1-g7558e8c2f liegen in `Firmware bin/`.
+
 ### Konfiguration hochladen
 
 1. Ladet in Mainsail unter *Maschine* alle Dateien aus `config/Sv04-works-with origin-klipper` hoch.
@@ -222,7 +227,7 @@ sudo systemctl restart klipper
 
 In `make menuconfig` zusätzlich *Enable extra low-level configuration options* aktivieren, dann
 *Enable DGUS T5UID1 screen* → *USART3 (on PB11/PB10)*. Alternativ flasht ihr die fertige
-`Firmware bin/firmware.bin`.
+`Firmware bin/firmware_display_fork.bin` (Fork v0.11.0-261).
 
 Die Meldung „ungültig“ in Mainsail behebt ihr so:
 

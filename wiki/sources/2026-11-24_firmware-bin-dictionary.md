@@ -1,5 +1,7 @@
 # Data dictionary of `Firmware bin/firmware.bin`
 
+> Since 2026-12-06 this file is `Firmware bin/firmware_display_fork.bin`; `firmware.bin` is now mainline Klipper.
+
 **Method:** search the binary for a zlib stream (`0x78 0x01/0x5e/0x9c/0xda`), decompress it and read it
 as JSON. The reset vector (second word of the vector table) shows the start address.
 

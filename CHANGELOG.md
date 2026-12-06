@@ -22,6 +22,10 @@ newest version first.
   `config/SV04-with-display`.
 
 ### Added
+- `Firmware bin/build-firmware.sh`: builds the printer firmware on a Linux PC (podman/docker or ARM
+  toolchain) for the Klipper version on the Pi (`-p user@host`) and checks version, MCU, baud rate
+  and bootloader offset. Output: `firmware.bin` (STM32) and `firmware_GD32.bin` (GD32).
+- `Firmware bin/firmware_GD32.bin`: ready-made firmware for the GD32 mainboard.
 - `tools/printer_check.py`: read-only live check of the printer through the Moonraker API. It checks
   Klipper state, firmware version, ignored SAVE_CONFIG values, z_offset loaded/plausible, T1 offset,
   macro names/presence, outdated macro files compared with the repo, and the Z offset simulation of the
@@ -69,6 +73,8 @@ newest version first.
 - `.gitattributes`: CRLF for `.cmd`/`.ps1`, LF for `.sh`.
 
 ### Changed
+- `Firmware bin/firmware.bin` is now mainline Klipper v0.14.0-1-g7558e8c2f instead of the fork
+  v0.11.0-261. The fork firmware for the original display is now `firmware_display_fork.bin`.
 - Leveling: BLTouch measures at 5 mm/s (was 10) with `samples_tolerance` 0.025 / 3 retries. The bed mesh
   covers the bed edges (`mesh_min 10,30`, `mesh_max 290,290`, was 10,45/290,270) and fades out over
   1–10 mm (`fade_start/fade_end`). `BED_MESH_CALIBRATE` passes Mainsail's parameters (e.g. `PROFILE=`) through.
