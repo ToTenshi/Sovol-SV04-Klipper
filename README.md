@@ -1,18 +1,65 @@
-Please use the newest release for download: [Releases](https://github.com/Bully85/Sovol-SV04-Klipper/releases)
-
 # Sovol-SV04-Klipper
 This repository contains all the configuration files the Sovol SV04 needs to run Klipper,
 including the IDEX modes Copy and Mirror, slicer profiles, macros, pictures and descriptions.
 
 ![KlipperSV04](docs/img/sv04klipper.png)
 
-# Spenden/Donations
-
-[![Donate with PayPal](https://raw.githubusercontent.com/stefan-niedermann/paypal-donate-button/master/paypal-donate-button.png)](https://www.paypal.com/donate/?hosted_button_id=L85ULXXQKALP6)
+> **Fork of [Bully85/Sovol-SV04-Klipper](https://github.com/Bully85/Sovol-SV04-Klipper).** The original was last changed in November 2023.
+> See [Differences from the original](#differences-from-the-original).
 
 # _Für die deutsche Anleitung wählt bitte [READMEdeutsch.md](READMEdeutsch.md)_
 
-Discord: https://discord.gg/22VQXyuq
+Discord (community of the original project): https://discord.gg/22VQXyuq
+
+# Differences from the original
+
+Compared with the last state of the original (commit `b74f121`, 2023-11-23). All details are in the
+[CHANGELOG](CHANGELOG.md).
+
+**Installation**
+- Original: pre-made Pi image (Google Drive) or KIAUH, config and firmware by hand.
+- Here: a fresh, official MainsailOS and one script (`install/sv04-pi-setup.sh`). It backs up the old
+  config, selects the chip (STM32/GD32) and the serial port, builds the matching firmware without
+  `make menuconfig`, and later updates with `--update` without overwriting your offsets.
+- A script installs the slicer profiles on Windows, macOS and Linux.
+
+**Klipper and firmware**
+- Original: firmware and image based on the Bully85 Klipper fork (v0.11) for the original display.
+- Here: official Klipper (currently v0.14) is the default. Ready-made firmware for STM32 (`firmware.bin`)
+  and GD32 (`firmware_GD32.bin`); `Firmware bin/build-firmware.sh` rebuilds them for any Klipper version.
+  The original display with the fork is still possible (`firmware_display_fork.bin`).
+
+**New macros and calibration**
+- `SOVOL_MENU`: a menu with all calibration steps for Mainsail/Fluidd.
+- Guided Z offset for both nozzles, change the Z offset during a print (`Z_OFFSET_MENU`),
+  `PROBE_CHECK` (BLTouch accuracy), `BED_SCREWS_CHECK`, PID tuning, load/unload filament.
+- Macros sorted into five tidy groups in Mainsail.
+- Input shaping: preset without a sensor (allows 1500 instead of 1000 mm/s²), optionally measured per
+  carriage with an ADXL345, without the `gcode_shell_command` extension.
+- Leveling: more accurate BLTouch probing, bed mesh up to the bed edges with fade, more stable Z tilt.
+
+**Bugs fixed from the original**
+- Dual print: after a tool change the new nozzle printed up to 2 mm too high, because the macros waited
+  for a Z move from the slicer. The T1 offset only took effect on the next Z move.
+- Dual prints starting with T1 did not use the T1 offset. An X/Y offset of T1 was carried over into the
+  next print.
+- `PAUSE` and `CLEAN_NOZZLE` read a value that doesn't exist. Pausing in mirror mode could fail with
+  "Move out of range".
+- `[bed_screws]`: screws 2 and 4 were swapped. `min_extrude_temp` was 1 °C (now 170 °C).
+
+**Slicers**
+- New: Bambu Studio profiles, with upload to Mainsail and Mainsail in the *Device* tab.
+- Copy/Mirror are limited to 150 mm width in all slicers, and the bed mesh covers both copies.
+- PrusaSlicer: uploads to the printer instead of placeholders, unrelated Creality/Prusa presets removed.
+  Cura: profiles in the user folder, so they survive Cura updates.
+
+**Removed**
+- The pre-made Pi image, the KIAUH guide, the `config/old config` folder and the donation request.
+
+**New for developers**
+- A [wiki](wiki/index.md) on structure and pitfalls, check scripts for the config
+  (`tools/check_klipper_config.py`), a Z offset simulation and a live check of the printer
+  (`tools/printer_check.py`).
 
 # News
 

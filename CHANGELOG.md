@@ -158,6 +158,8 @@ newest version first.
 
 ### Removed
 - `config/old config`.
+- Donation section (PayPal button) and the link to the original's releases in both READMEs. Instead, the
+  READMEs say that this is a fork of Bully85/Sovol-SV04-Klipper and list the differences from the original.
 - `macro/shell_commands/adxl_*.sh` (no longer needed).
 - `sv04-bambu-install.sh`, `sv04-cura-install.sh` (replaced by `install/`).
 
