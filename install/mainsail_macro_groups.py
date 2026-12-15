@@ -41,6 +41,7 @@ GROUPS = [
         ("CALIBRATE_Z_T1", "primary", {S}),
         ("PID_TUNE_BED", "warning", {S}),
         ("PID_TUNE_HOTEND", "warning", {S}),
+        ("PA_CALIBRATE", "warning", {S}),
         ("INPUT_SHAPER_STATUS", "group", {S}),
         ("SHAPER_CALIBRATE_SV04", "warning", {S}),   # only visible with adxl345.cfg
     ]),
@@ -54,6 +55,8 @@ GROUPS = [
     ("sv04-5-settings", "5 Settings", "secondary", [
         ("SET_OFFSET_T1", "group", {S}),
         ("INPUT_SHAPER_SET", "group", {S}),
+        ("PA_SET", "group", {S}),
+        ("SET_STANDBY_TEMP", "group", {S}),
         ("PREHEAT", "group", {S}),
         ("PREHEAT60", "group", {S}),
         ("PREHEAT80", "group", {S}),

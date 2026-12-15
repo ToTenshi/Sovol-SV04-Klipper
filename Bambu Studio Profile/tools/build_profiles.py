@@ -134,7 +134,8 @@ def build_machines(vendor: Path) -> None:
             "deretraction_speed": ["0"], "retraction_minimum_travel": ["2"],
             "retract_length_toolchange": ["10"] if m["filaments"] == 2 else ["2"],
             "retract_when_changing_layer": ["1"], "retract_before_wipe": ["0%"],
-            "wipe": ["0"], "z_hop": ["0.4"], "retract_lift_below": ["399"],
+            # wipe while retracting and a low Z hop: fewer strings (first dual print had many)
+            "wipe": ["1"], "wipe_distance": ["1.5"], "z_hop": ["0.2"], "retract_lift_below": ["399"],
             # g-code
             "machine_start_gcode": m["start"],
             "machine_end_gcode": "END_PRINT",
@@ -203,7 +204,11 @@ def build_processes(vendor: Path) -> None:
             "travel_speed": "200",
             "overhang_1_4_speed": "40", "overhang_2_4_speed": "30",
             "overhang_3_4_speed": "20", "overhang_4_4_speed": "10",
-            "enable_prime_tower": "0",
+            # Prime tower: only used when two filaments are printed (Dual). The nozzle coming out
+            # of the park position primes there instead of on the part.
+            "enable_prime_tower": "1",
+            # travel around walls instead of across holes (strings in windows etc.)
+            "reduce_crossing_wall": "1",
             "prime_tower_width": "35",
             "skirt_loops": "1",
             "filename_format": "{input_filename_base}_{layer_height}mm_{filament_type[0]}_{print_time}.gcode",

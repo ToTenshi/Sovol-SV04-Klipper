@@ -65,6 +65,11 @@ Verglichen mit dem letzten Stand des Originals (Commit `b74f121`, 23.11.2023). A
 
 Alle Änderungen stehen im [CHANGELOG](CHANGELOG.md).
 
+- **Sauberere Mehrfarbdrucke:** Die wartende Düse kühlt auf 180 °C ab und läuft so kaum noch aus
+  (`SET_STANDBY_TEMP`). Die Bambu-Profile nutzen den Prime Tower, wischen beim Zurückziehen, heben
+  nur 0,2 mm an und fahren um Wände herum. **Bambu-Profile neu installieren.**
+- **Pressure Advance kalibrieren:** `PA_CALIBRATE TOOL=0|1` druckt einen Linientest, danach speichert
+  ein Knopf pro Linie den passenden Wert ([Details](docs/Kalibrierung-Calibration.md#pressure-advance)).
 - **Mainsail in Bambu Studio:** Die Bambu-Profile sind mit `sv04.local` vorverbunden. Der Reiter
   **Gerät** zeigt Mainsail, *Platte drucken* lädt hoch und startet den Druck. Andere Adresse: `--host` beim Installieren.
 - **Dual-Druck korrigiert:** Nach einem Werkzeugwechsel fährt die neue Düse jetzt immer exakt auf die

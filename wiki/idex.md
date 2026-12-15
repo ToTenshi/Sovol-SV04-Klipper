@@ -12,5 +12,11 @@
 - `EXTRUDERS=2` + carriage state selects dual/copy/mirror, `EXTRUDERS=1` selects single (`EXTRUDER=0|1`).
 - **Bed mesh in COPY/MIRROR:** `START_PRINT` extends `AREA_END` X itself (copy: +151, mirror:
   302 − min X). That's why slicers must not add an offset ([slicers](slicers.md)).
+- **Standby temperature:** `_SOVOL_TOOLCHANGE` calls `_SOVOL_STANDBY MODE=PARK` for the old tool (after
+  parking: stores its target in `target0/1`, sets `standby_temp` from `variables.cfg`, default 180) and
+  `MODE=WAKE` for the new tool (sets the stored target and waits to target − 3 °C in the park position).
+  Only while `print_stats.state == "printing"`; `START_PRINT` runs `MODE=RESET` so a cancelled print
+  can't leave a stale (e.g. PETG) target. Bambu Studio sends `M104 S…` without `T`, i.e. only for the
+  active tool, so it never re-heats the parked nozzle.
 - After every carriage change the following must run: `_SOVOL_TOOL_OFFSET` ([offsets](offsets.md)) and
   `_SOVOL_APPLY_SHAPER` ([input-shaper](input-shaper.md)).

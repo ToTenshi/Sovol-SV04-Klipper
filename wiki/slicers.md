@@ -21,6 +21,14 @@
   ([source](sources/2026-11-26_bambu-mainsail.md)). Installers replace `sv04.local` with `--host`.
 - `travel_short_distance_acceleration` (Bambu default 250) slows short travel moves. This is intentional, left unchanged.
 - Bed model: the installer adds `bed_custom_model` (absolute path) only to 300 mm presets.
+- **Since 2026-12-15:** `wipe` 1 + `wipe_distance` 1.5, `z_hop` 0.2 (machine), `enable_prime_tower` 1 and
+  `reduce_crossing_wall` 1 (process). Reason: first real dual Benchy had many strings and the other
+  colour's ooze on the part. The prime tower is only generated with two filaments. Because the presets
+  use `single_extruder_multi_material` 1, Bambu flushes on the tower: lower *Flushing volumes* if it gets
+  big. The JSONs were patched directly because Bambu Studio 2.9 no longer ships `0.15mm Optimal @Voron`
+  (the generator needs it); `build_profiles.py` has the same values.
+- **Pressure advance:** no preset sets it (no `enable_pressure_advance`), so Klipper's stored value
+  (`PA_SET`, `variables.cfg`) stays active.
 - **Locale bug (Linux):** Bambu Studio 2.7 writes wipe tower values with the system decimal separator
   (`G1  Y271.047   F5400,000000`, also `; LAYER_HEIGHT: 0,200000`) → Klipper "Unable to parse move".
   Only prints with a prime tower are affected. The Linux installer sets `LC_NUMERIC=C` for the Flatpak

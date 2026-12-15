@@ -157,10 +157,13 @@
     "use_relative_e_distances": "1",
     "version": "2.0.0.0",
     "wipe": [
-        "0"
+        "1"
+    ],
+    "wipe_distance": [
+        "1.5"
     ],
     "z_hop": [
-        "0.4"
+        "0.2"
     ],
     "z_hop_types": "Normal Lift"
 }

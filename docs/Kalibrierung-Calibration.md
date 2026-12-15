@@ -28,6 +28,7 @@ hinzufügen. Dann liegen sie als Buttons auf dem Dashboard.
    mit `SET_OFFSET_T1 X=… Y=…` speichern. Der alte Befehl `XY_offset_dual` funktioniert weiterhin.
 6. Optional **`PID_TUNE_BED`** und **`PID_TUNE_HOTEND TOOL=0`** bzw. **`TOOL=1`**.
 7. Optional **Input Shaper** messen (mit Sensor oder Testdruck), siehe unten. Ohne Messung ist ein Preset aktiv.
+8. Optional **Pressure Advance** für jede Düse (`PA_CALIBRATE TOOL=0` bzw. `TOOL=1`), siehe unten.
 
 Nach Schritt 3 und 6 erscheint ein Dialog mit **SAVE_CONFIG**. Damit werden die Werte in
 `printer.cfg` gespeichert und Klipper startet neu.
@@ -128,6 +129,33 @@ Shaper-Werte in `[input_shaper]` stehen. Deshalb setzt die Config die Werte pro 
 Laufzeit, beim Start, bei jedem Werkzeugwechsel und in Copy/Mirror. Solange eine Messung auf
 SAVE_CONFIG wartet, blockiert `SAVE_CONFIG` mit einem Hinweis. Ein RESTART löst das auf.
 
+## Pressure Advance
+
+Pressure Advance gleicht den Druck in der Düse beim Beschleunigen und Bremsen aus. Ohne ihn
+entstehen Kleckse an Ecken, dünne Stellen nach Ecken und mehr Fäden.
+
+- **`PA_CALIBRATE TOOL=0`** bzw. **`TOOL=1`** (auch im `SOVOL_MENU`): heizt, levelt und druckt
+  21 Linien auf das Bett, von vorn nach hinten mit Pressure Advance 0 bis 0,1. Jede Linie
+  hat einen langsamen, einen schnellen und wieder einen langsamen Abschnitt. Jede fünfte Linie hat
+  links eine kurze Markierung zum Zählen.
+- Danach zeigt Mainsail einen Dialog mit einem Knopf pro Linie. Wähle die Linie, bei der der
+  schnelle Mittelteil genauso breit ist wie die langsamen Enden und an den Übergängen weder ein
+  Klecks noch eine Lücke ist. Sehen zwei gleich gut aus, nimm den kleineren Wert.
+- Der Wert wird pro Düse in `variables.cfg` gespeichert (`pa_t0`, `pa_t1`) und bei jedem
+  Klipper-Start gesetzt. Von Hand: `PA_SET TOOL=0 VALUE=0.04`.
+- Optionen: `TEMP=210 BED=60 START=0 END=0.1 STEP=0.005`. Für eine feinere zweite Runde z. B.
+  `START=0.02 END=0.06 STEP=0.002`. Pro Filamentsorte kann der beste Wert etwas anders sein.
+- Voraussetzung: Z-Offset von T0 (und für `TOOL=1` auch von T1) ist kalibriert, sonst haften die
+  Linien nicht.
+
+## Standby-Temperatur (Dual-Druck)
+
+Im Dual-Druck kühlt die geparkte Düse auf 180 °C ab, damit sie weniger ausläuft. Beim nächsten
+Werkzeugwechsel heizt Klipper sie wieder auf die vorherige Drucktemperatur und wartet in der
+Parkposition darauf (etwa 10–20 s). Das gilt nur während eines Druckauftrags, nicht bei
+`T0`/`T1` von Hand oder in den Kalibrierungen. Ändern mit `SET_STANDBY_TEMP TEMP=170`,
+ausschalten mit `SET_STANDBY_TEMP TEMP=0` (gespeichert in `variables.cfg`).
+
 ## Filament
 
 - `LOAD_FILAMENT TOOL=0` bzw. `TOOL=1`: heizt auf (Standard 220 °C, in der Pause die
@@ -155,7 +183,7 @@ All macros live in `sv04_tools.cfg`. Run **`SOVOL_MENU`** for a button menu (Mai
 Fluidd ≥ 1.27).
 
 First-time order: `Z_TILT_HOME` → `BED_LEVEL_SCREWS` → `Z_OFFSET_CALIBRATE` →
-`CALIBRATE_Z_T1` → XY offset (`SET_OFFSET_T1 X=… Y=…`) → optional `PID_TUNE_BED` and
+`CALIBRATE_Z_T1` → XY offset (`SET_OFFSET_T1 X=… Y=…`) → optional `PA_CALIBRATE TOOL=0|1`, `PID_TUNE_BED` and
 `PID_TUNE_HOTEND TOOL=0|1`.
 
 - **`Z_OFFSET_CALIBRATE`**: heats, homes, levels and opens Mainsail's *Manual Probe* dialog.
@@ -169,6 +197,14 @@ First-time order: `Z_TILT_HOME` → `BED_LEVEL_SCREWS` → `Z_OFFSET_CALIBRATE` 
   babystep in the probe z_offset, without the T1 tool offset. SAVE_CONFIG is offered when the print
   finishes. A measured but unsaved z_offset is already used by the next print (`START_PRINT` sets
   the matching babystep). Babysteps stay active until they are saved or Klipper restarts.
+- **Pressure advance:** `PA_CALIBRATE TOOL=0|1` prints 21 lines (PA 0 to 0.1, front to back, slow -
+  fast - slow, a marker every 5th line). A dialog then offers one button per line: pick the line where
+  the fast part is as wide as the slow ends, without a blob or gap. Stored per nozzle in
+  `variables.cfg` (`pa_t0`/`pa_t1`), set at every Klipper start. By hand: `PA_SET TOOL=0 VALUE=0.04`.
+  Options: `TEMP= BED= START= END= STEP=`.
+- **Standby temperature (dual prints):** the parked nozzle cools to 180 °C and is heated back on the
+  next tool change (the change waits about 10-20 s in the park position). Only during a print job.
+  `SET_STANDBY_TEMP TEMP=170`, `TEMP=0` = off (stored in `variables.cfg`).
 - **`LOAD_FILAMENT` / `UNLOAD_FILAMENT`** `TOOL=0|1 TEMP=… LENGTH=…`
 - **Input shaper:** a preset (X EI 40 Hz, Y EI 30 Hz) is active without a sensor, so `max_accel` is 1500.
   Own values: `INPUT_SHAPER_SET AXIS=X TOOL=0|1` or `AXIS=Y TYPE=… FREQ=…` (ringing tower).

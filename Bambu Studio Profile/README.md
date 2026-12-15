@@ -68,9 +68,16 @@ OctoPrint-API, in MainsailOS ab Werk aktiv), Adresse `sv04.local`, kein API-Key.
 - **Copy/Mirror:** Der Druckbereich ist auf die linke Betthälfte begrenzt, damit die Köpfe
   nicht kollidieren. Das Bed Mesh misst automatisch beide Kopien (erledigt `START_PRINT`).
 - **Dual:** Der Werkzeugwechsel ruft die Klipper-Makros `T0`/`T1` auf (Parken und XY-Offset).
-  Der Prime Tower ist standardmäßig aus. Wenn der wartende Kopf tropft, aktivierst du ihn in
-  den Prozesseinstellungen (*Andere → Prime Tower*). Bambu Studio hat keine
-  Standby-Temperatur, deshalb bleiben beide Düsen auf Drucktemperatur.
+  Der **Prime Tower ist an**: Die Düse, die aus der Parkposition kommt, druckt dort zuerst ein
+  paar Linien und erst dann am Teil. Bei einfarbigen Drucken erzeugt Bambu Studio keinen Turm.
+  Bambu Studio behandelt den SV04 wie einen Drucker mit einer Düse und spült beim Wechsel auf dem
+  Turm. Wird der Turm sehr groß, stellst du unter *Spülvolumen* (neben der Filamentliste) kleinere
+  Werte ein: Beim SV04 hat jede Farbe ihre eigene Düse, es muss nichts ausgespült werden.
+- **Weniger Fäden:** Die Profile wischen beim Zurückziehen (*Wischen*, 1,5 mm), heben nur 0,2 mm
+  an (*Z-Hop*) und fahren um Wände herum statt über Löcher (*Wandüberquerung vermeiden*).
+- **Standby-Temperatur:** Die wartende Düse kühlt Klipper beim Werkzeugwechsel auf 180 °C ab und
+  heizt sie vor ihrem nächsten Einsatz wieder auf (das kostet etwa 10–20 s pro Wechsel). Ändern mit
+  `SET_STANDBY_TEMP TEMP=…`, ausschalten mit `TEMP=0`.
 - Die Betttemperatur gilt für jeden Plattentyp gleich. Welchen Plattentyp du wählst, ist also egal.
 
 ## Profile anpassen / neu erzeugen
@@ -102,5 +109,9 @@ third-party vendor has to be enabled.
   and *Print plate* uploads and starts the job. For another address, use `--host 192.168.1.50` when
   installing, or change it with the Wi-Fi icon next to the printer.
 - **Copy/Mirror** limit the print area to 150 × 300 mm (left half). The bed mesh covers both copies.
-- **Dual:** filament 1 = T0 (left), filament 2 = T1 (right). The prime tower is off by default.
+- **Dual:** filament 1 = T0 (left), filament 2 = T1 (right). The prime tower is on (it is only
+  generated for two filaments). If it gets large, lower the *Flushing volumes*: each colour has its
+  own nozzle, nothing needs to be flushed. Klipper cools the parked nozzle to 180 °C and heats it back
+  before its next use (`SET_STANDBY_TEMP TEMP=…`, `TEMP=0` = off).
+- **Fewer strings:** wipe on retract (1.5 mm), Z hop 0.2 mm, *Avoid crossing walls* on.
 - The presets need the current `Start_End_Macro.cfg` (`START_PRINT`) from `config/`.

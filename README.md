@@ -65,6 +65,11 @@ Compared with the last state of the original (commit `b74f121`, 2023-11-23). All
 
 All changes are listed in the [CHANGELOG](CHANGELOG.md).
 
+- **Cleaner multi-colour prints:** the parked nozzle cools to 180 °C and barely oozes
+  (`SET_STANDBY_TEMP`). The Bambu presets use the prime tower, wipe on retract, lift only 0.2 mm and
+  travel around walls. **Reinstall the Bambu presets.**
+- **Pressure advance calibration:** `PA_CALIBRATE TOOL=0|1` prints a line test, then one button per
+  line stores the value ([details](docs/Kalibrierung-Calibration.md#english)).
 - **Mainsail inside Bambu Studio:** the Bambu profiles are pre-connected to `sv04.local`. The **Device**
   tab shows Mainsail, and *Print plate* uploads and starts the job. Other address: `--host` when installing.
 - **Dual print fixed:** after a tool change the new nozzle now always returns to exactly the right

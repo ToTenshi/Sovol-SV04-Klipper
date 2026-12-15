@@ -2,6 +2,7 @@
 
 Newest entries first. One line per change: date – what – affected pages.
 
+- 2026-12-15 – First dual Benchy: strings, ooze of the other colour, ragged T1 start. Standby temperature for the parked nozzle (`_SOVOL_STANDBY`, `SET_STANDBY_TEMP`), pressure advance line test (`PA_CALIBRATE`, `PA_SET`), Bambu presets: prime tower, wipe, Z hop 0.2, avoid crossing walls – idex, slicers
 - 2026-12-06 – Real test: print stopped with "Unable to parse move 'G1  Y271.047   F5400,000000'" (Bambu Studio 2.7 Flatpak, German locale, prime tower). Linux slicer installer sets LC_NUMERIC=C – slicers
 - 2026-12-06 – Real test: Z_TILT_ADJUST aborted "Probed points range is increasing" (range 0.0375/0.030/0.031/0.035 against retry_tolerance 0.02, BLTouch scatter up to 0.05). retry_tolerance → 0.05 – leveling
 - 2026-12-06 – `sv04-bambu-calibration` merged into main and deleted; clone command without `-b`, switch hint for old clones in the READMEs – open-points

@@ -22,6 +22,12 @@ newest version first.
   `config/SV04-with-display`.
 
 ### Added
+- Standby temperature for the parked nozzle in dual prints: the tool change cools the old nozzle to
+  180 °C and heats the new one back to its print temperature (waits in the park position). Only during
+  a print job. `SET_STANDBY_TEMP TEMP=…` (stored in `variables.cfg`, `TEMP=0` = off).
+- Pressure advance: `PA_CALIBRATE TOOL=0|1` prints a line test (21 lines, PA 0-0.1) and shows one button
+  per line; `PA_SET TOOL= VALUE=` stores the value per nozzle in `variables.cfg`, applied at every start.
+  In `SOVOL_MENU` and in the Mainsail macro groups (also `SET_STANDBY_TEMP`).
 - `Firmware bin/build-firmware.sh`: builds the printer firmware on a Linux PC (podman/docker or ARM
   toolchain) for the Klipper version on the Pi (`-p user@host`) and checks version, MCU, baud rate
   and bootloader offset. Output: `firmware.bin` (STM32) and `firmware_GD32.bin` (GD32).
@@ -73,6 +79,8 @@ newest version first.
 - `.gitattributes`: CRLF for `.cmd`/`.ps1`, LF for `.sh`.
 
 ### Changed
+- Bambu Studio presets: prime tower on (only generated for two filaments), wipe on retract (1.5 mm),
+  Z hop 0.4 → 0.2 mm, *Avoid crossing walls* on. Reinstall the presets.
 - `Firmware bin/firmware.bin` is now mainline Klipper v0.14.0-1-g7558e8c2f instead of the fork
   v0.11.0-261. The fork firmware for the original display is now `firmware_display_fork.bin`.
 - Leveling: BLTouch measures at 5 mm/s (was 10) with `samples_tolerance` 0.025 / 3 retries. The bed mesh
